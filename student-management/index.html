@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <div class="glass-panel" id="loginPanel">
+            <img src="images/logo.png" alt="Portal Logo" class="auth-logo">
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="loginPassword" class="form-control" required
+                            placeholder="Enter your password">
+                        <button type="button" class="btn-eye" onclick="togglePass(this, 'loginPassword')">👁️</button>
+                    </div>
+                </div>
+                <div class="error-msg" id="loginError"></div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <div class="auth-switch">
+                Don't have an account? <a href="#" id="showRegister">Register here</a>
+            </div>
+        </div>
+
+        <div class="glass-panel" id="registerPanel" style="display: none;">
+            <img src="images/logo.png" alt="Portal Logo" class="auth-logo">
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" class="form-control" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Roll Number (for students)</label>
+                    <input type="text" id="regRoll" class="form-control" placeholder="e.g. CS2024001">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="regDept" class="form-control" required onchange="toggleOtherDept(this)">
+                        <option value="">Loading departments...</option>
+                    </select>
+                </div>
+                <div class="form-group" id="otherDeptGroup" style="display: none;">
+                    <label>Specify Department / Group</label>
+                    <input type="text" id="regOtherDept" class="form-control" placeholder="Enter your department">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" class="form-control" required placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="regPassword" class="form-control" required
+                            placeholder="Create a password">
+                        <button type="button" class="btn-eye" onclick="togglePass(this, 'regPassword')">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Registration Code (Optional)</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="regCode" class="form-control"
+                            placeholder="Enter code for Admin access">
+                        <button type="button" class="btn-eye" onclick="togglePass(this, 'regCode')">👁️</button>
+                    </div>
+                </div>
+                <div class="error-msg" id="regError"></div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <div class="auth-switch">
+                Already have an account? <a href="#" id="showLogin">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+    <script>
+        function togglePass(btn, targetId) {
+            const input = document.getElementById(targetId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        function toggleOtherDept(selectEl) {
+            const otherGroup = document.getElementById('otherDeptGroup');
+            const otherInput = document.getElementById('regOtherDept');
+            if (selectEl.value === 'other') {
+                otherGroup.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherGroup.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        }
+    </script>
+</body>
+
+</html>

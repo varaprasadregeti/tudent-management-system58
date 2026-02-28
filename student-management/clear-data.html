@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Data</title>
+</head>
+
+<body>
+    <h1>Clearing Old Data...</h1>
+    <div id="status">Please wait...</div>
+
+    <script type="module">
+        import { db, collection, getDocs, doc, deleteDoc, auth, onAuthStateChanged } from './js/firebase-config.js';
+
+        async function clearData() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "students"));
+                const deletePromises = [];
+
+                querySnapshot.forEach((document) => {
+                    const data = document.data();
+                    // Don't delete the admin themselves!
+                    if (data.role !== 'admin') {
+                        deletePromises.push(deleteDoc(doc(db, "students", document.id)));
+                    }
+                });
+
+                await Promise.all(deletePromises);
+                document.getElementById('status').innerText = `Successfully deleted ${deletePromises.length} old student records!`;
+                console.log("Delete success");
+            } catch (error) {
+                console.error("Delete failed: ", error);
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+
+        // Wait to make sure Firebase initializes properly
+        setTimeout(clearData, 1000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Electronics</title>
+</head>
+
+<body>
+    <h1>Importing B.Sc. Electronics Data...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            { id: "elec_001", rollNumber: "32342002", name: "BORA BHARATHI SAI", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 25, "Electronics-M9": 85, "Electronics-M10": 84, "Electronics-M11": 93, "Minor-III": 41, "Minor-IV": 43 } } },
+            { id: "elec_002", rollNumber: "32342004", name: "APPIBOTALA NAGA LAKSHMI", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 29, "Electronics-M9": 101, "Electronics-M10": 103, "Electronics-M11": 109, "Minor-III": 103, "Minor-IV": 89 } } },
+            { id: "elec_003", rollNumber: "32342005", name: "ARELLA JHANSI RANI", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 25, "Electronics-M9": 91, "Electronics-M10": 95, "Electronics-M11": 96, "Minor-III": 107, "Minor-IV": 98 } } },
+            { id: "elec_004", rollNumber: "32342006", name: "KESANA SURESH", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 26, "Electronics-M9": 93, "Electronics-M10": 98, "Electronics-M11": 101, "Minor-III": 115, "Minor-IV": 89 } } },
+            { id: "elec_005", rollNumber: "32342008", name: "MOHAMMAD ARIFF BAIG", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 25, "Electronics-M9": 87, "Electronics-M10": 91, "Electronics-M11": 89, "Minor-III": 95, "Minor-IV": 83 } } },
+            { id: "elec_006", rollNumber: "32342009", name: "MUALI VIJAYA LAKSHMI", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 31, "Electronics-M9": 124, "Electronics-M10": 132, "Electronics-M11": 126, "Minor-III": 134, "Minor-IV": 132 } } },
+            { id: "elec_007", rollNumber: "32342013", name: "POTNURI SIREESHA", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 30, "Electronics-M9": 112, "Electronics-M10": 118, "Electronics-M11": 115, "Minor-III": 111, "Minor-IV": 114 } } },
+            { id: "elec_008", rollNumber: "32342014", name: "VAKAPALLI HEPZIBA", department: "B.Sc. - ELECTRONICS", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 35, "Electronics-M9": 82, "Electronics-M10": 93, "Electronics-M11": 90, "Minor-III": 98, "Minor-IV": 97 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} Electronics students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

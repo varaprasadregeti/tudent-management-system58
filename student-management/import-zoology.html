@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Zoology</title>
+</head>
+
+<body>
+    <h1>Importing B.Sc. Zoology Data...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            // Page 8
+            { id: "zoo_001", rollNumber: "32344001", name: "ADABALA SANJAY", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 27, "Zoology-M9": 99, "Zoology-M10": 107, "Zoology-M11": 96, "Minor-III": 88, "Minor-IV": 86 } } },
+            { id: "zoo_002", rollNumber: "32344002", name: "CHALLA VENKATESH", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 26, "Zoology-M9": 102, "Zoology-M10": 89, "Zoology-M11": 92, "Minor-III": 81, "Minor-IV": 82 } } },
+            { id: "zoo_003", rollNumber: "32344005", name: "GANTI ROSHITHIEPZIBA", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 40, "Zoology-M9": 130, "Zoology-M10": 137, "Zoology-M11": 124, "Minor-III": 124, "Minor-IV": 121 } } },
+            { id: "zoo_004", rollNumber: "32344008", name: "GURRAM APPARAO SWAMY YADHAV", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 40, "Zoology-M9": 124, "Zoology-M10": 120, "Zoology-M11": 116, "Minor-III": 110, "Minor-IV": 110 } } },
+            { id: "zoo_005", rollNumber: "32344009", name: "KASANI SATISH", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 38, "Zoology-M9": 117, "Zoology-M10": 106, "Zoology-M11": 102, "Minor-III": 78, "Minor-IV": 103 } } },
+            { id: "zoo_006", rollNumber: "32344011", name: "KOVAGANA NISSAN NANI KIRAN", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 40, "Zoology-M9": 126, "Zoology-M10": 112, "Zoology-M11": 118, "Minor-III": 103, "Minor-IV": 102 } } },
+            { id: "zoo_007", rollNumber: "32344012", name: "KETTHA BHARGAVA VENKAT", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 40, "Zoology-M9": 112, "Zoology-M10": 95, "Zoology-M11": 105, "Minor-III": 94, "Minor-IV": 102 } } },
+            { id: "zoo_008", rollNumber: "32344013", name: "mareedu karthik", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 32, "Zoology-M9": 125, "Zoology-M10": 116, "Zoology-M11": 125, "Minor-III": 115, "Minor-IV": 124 } } },
+            { id: "zoo_009", rollNumber: "32344015", name: "MUDE SRINUVASARAO", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 45, "TG Skills": 43, "Zoology-M9": 141, "Zoology-M10": 144, "Zoology-M11": 143, "Minor-III": 149, "Minor-IV": 140 } } },
+            { id: "zoo_010", rollNumber: "32344017", name: "PRATHYUSHA VUDDANDA", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 34, "Zoology-M9": 137, "Zoology-M10": 132, "Zoology-M11": 127, "Minor-III": 136, "Minor-IV": 142 } } },
+            { id: "zoo_011", rollNumber: "32344018", name: "PAKA JYOTHI", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 30, "Zoology-M9": 132, "Zoology-M10": 126, "Zoology-M11": 126, "Minor-III": 103, "Minor-IV": 113 } } },
+            { id: "zoo_012", rollNumber: "32344019", name: "PALA SAI VENKAT", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 25, "Zoology-M9": 118, "Zoology-M10": 122, "Zoology-M11": 113, "Minor-III": 99, "Minor-IV": 78 } } },
+            { id: "zoo_013", rollNumber: "32344020", name: "YADAGARLA GNANESWAR NAYUDU", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 44, "Zoology-M9": 137, "Zoology-M10": 130, "Zoology-M11": 138, "Minor-III": 134, "Minor-IV": 122 } } },
+            { id: "zoo_014", rollNumber: "32344021", name: "GENDRA ABHILASH", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 30, "Zoology-M9": 60, "Zoology-M10": 64, "Zoology-M11": 55, "Minor-III": 53, "Minor-IV": 68 } } },
+            { id: "zoo_015", rollNumber: "32344025", name: "ADABALA AMAR KANTH NAGA MANIKANTA", department: "B.Sc. - Zoology", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 30, "Zoology-M9": 124, "Zoology-M10": 118, "Zoology-M11": 125, "Minor-III": 93, "Minor-IV": 94 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} Zoology students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

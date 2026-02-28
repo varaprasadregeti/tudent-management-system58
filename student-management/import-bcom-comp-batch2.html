@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import BCom Computers Batch 2</title>
+</head>
+
+<body>
+    <h1>Importing B.Com Computers Data (Batch 2)...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            // Page 5
+            { id: "bcom_comp_011", rollNumber: "22324015", name: "GANNABATHULA DIVYA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 43, "CA": 61, "CMA": 72, "DBMS": 78, "ADVERTISING": 73, "BRAND MGT": 36 } } },
+            { id: "bcom_comp_012", rollNumber: "22324016", name: "GARIKIMUKKULA SAI KISHORE", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 0, "CA": 70, "CMA": 71, "DBMS": 62, "ADVERTISING": 66, "BRAND MGT": 93 } } },
+            { id: "bcom_comp_013", rollNumber: "22324017", name: "GATALA SATYA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 25, "CA": 45, "CMA": 60, "DBMS": 51, "ADVERTISING": 47, "BRAND MGT": 59 } } },
+            { id: "bcom_comp_014", rollNumber: "22324020", name: "KANURI JHANSI SWAPNA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 36, "CA": 55, "CMA": 68, "DBMS": 56, "ADVERTISING": 62, "BRAND MGT": 83 } } },
+            { id: "bcom_comp_015", rollNumber: "22324021", name: "KETHA SIVA PRASAD", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 38, "CA": 50, "CMA": 73, "DBMS": 65, "ADVERTISING": 55, "BRAND MGT": 64 } } },
+            { id: "bcom_comp_016", rollNumber: "22324022", name: "KOTHAPALLI RAMESH", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 32, "TG Skills": 40, "CA": 66, "CMA": 76, "DBMS": 80, "ADVERTISING": 66, "BRAND MGT": 74 } } },
+            { id: "bcom_comp_017", rollNumber: "22324023", name: "KOTHAPALLI SATYA SAIDURGA ABHINAV", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 36, "TG Skills": 40, "CA": 91, "CMA": 88, "DBMS": 93, "ADVERTISING": 86, "BRAND MGT": 100 } } },
+            { id: "bcom_comp_018", rollNumber: "22324024", name: "KOTTE SAI VENKATA SATYA HANUMAN", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 32, "TG Skills": 40, "CA": 94, "CMA": 70, "DBMS": 91, "ADVERTISING": 82, "BRAND MGT": 92 } } },
+            { id: "bcom_comp_019", rollNumber: "22324026", name: "MOLLI SURYA PRAKASH", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 30, "CA": 70, "CMA": 70, "DBMS": 62, "ADVERTISING": 57, "BRAND MGT": 72 } } },
+
+            // Page 6
+            { id: "bcom_comp_020", rollNumber: "22324027", name: "PADAMATI PRIYANKA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 39, "TG Skills": 45, "CA": 83, "CMA": 72, "DBMS": 89, "ADVERTISING": 79, "BRAND MGT": 98 } } },
+            { id: "bcom_comp_021", rollNumber: "22324028", name: "PALA TEJA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 27, "TG Skills": 30, "CA": 77, "CMA": 72, "DBMS": 82, "ADVERTISING": 79, "BRAND MGT": 86 } } },
+            { id: "bcom_comp_022", rollNumber: "22324029", name: "PAMIDIMUKKALA ASIRVAD", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 28, "CA": 51, "CMA": 57, "DBMS": 53, "ADVERTISING": 86, "BRAND MGT": 72 } } },
+            { id: "bcom_comp_023", rollNumber: "22324030", name: "FECCHETI MARY", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 32, "TG Skills": 40, "CA": 50, "CMA": 36, "DBMS": 57, "ADVERTISING": 73, "BRAND MGT": 80 } } },
+            { id: "bcom_comp_024", rollNumber: "22324031", name: "PEETANI CHANDU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 40, "CA": 85, "CMA": 64, "DBMS": 78, "ADVERTISING": 77, "BRAND MGT": 93 } } },
+            { id: "bcom_comp_025", rollNumber: "22324032", name: "PENMETSA BALA GAYATHRI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 32, "CA": 69, "CMA": 69, "DBMS": 66, "ADVERTISING": 67, "BRAND MGT": 87 } } },
+            { id: "bcom_comp_026", rollNumber: "22324033", name: "PENTAPOTHI YAMA NAGA DURGA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 40, "CA": 44, "CMA": 47, "DBMS": 58, "ADVERTISING": 55, "BRAND MGT": 65 } } },
+            { id: "bcom_comp_027", rollNumber: "22324034", name: "PILLI SUVARNA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 32, "CA": 63, "CMA": 62, "DBMS": 68, "ADVERTISING": 61, "BRAND MGT": 78 } } },
+            { id: "bcom_comp_028", rollNumber: "22324035", name: "PINNINTI SATISH", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 28, "CA": 61, "CMA": 50, "DBMS": 53, "ADVERTISING": 59, "BRAND MGT": 69 } } },
+
+            // Page 7
+            { id: "bcom_comp_029", rollNumber: "22324036", name: "PURELLA MANASA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 30, "CA": 71, "CMA": 75, "DBMS": 72, "ADVERTISING": 85, "BRAND MGT": 68 } } },
+            { id: "bcom_comp_030", rollNumber: "22324037", name: "RAAVI CHANDU BABU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 40, "CA": 82, "CMA": 61, "DBMS": 72, "ADVERTISING": 80, "BRAND MGT": 86 } } },
+            { id: "bcom_comp_031", rollNumber: "22324038", name: "RAMANI PAVANI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 40, "CA": 77, "CMA": 68, "DBMS": 66, "ADVERTISING": 76, "BRAND MGT": 85 } } },
+            { id: "bcom_comp_032", rollNumber: "22324039", name: "RAPAKA SRUTHI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 0, "CA": 26, "CMA": 30, "DBMS": 20, "ADVERTISING": 28, "BRAND MGT": 30 } } },
+            { id: "bcom_comp_033", rollNumber: "22324040", name: "SABBANA HARIKA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 39, "TG Skills": 43, "CA": 94, "CMA": 89, "DBMS": 86, "ADVERTISING": 82, "BRAND MGT": 98 } } },
+            { id: "bcom_comp_034", rollNumber: "22324042", name: "SANDHI AMMULU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 44, "CA": 84, "CMA": 87, "DBMS": 79, "ADVERTISING": 88, "BRAND MGT": 93 } } },
+            { id: "bcom_comp_035", rollNumber: "22324044", name: "SHAIK MEERA SAHEB", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 44, "CA": 40, "CMA": 65, "DBMS": 77, "ADVERTISING": 66, "BRAND MGT": 80 } } },
+            { id: "bcom_comp_036", rollNumber: "22324045", name: "STYADRI DEEPESWARI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 40, "CA": 81, "CMA": 88, "DBMS": 93, "ADVERTISING": 87, "BRAND MGT": 87 } } },
+            { id: "bcom_comp_037", rollNumber: "22324046", name: "SODADASI JOHN BABU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 30, "CA": 78, "CMA": 74, "DBMS": 70, "ADVERTISING": 73, "BRAND MGT": 93 } } },
+
+            // Page 8
+            { id: "bcom_comp_038", rollNumber: "22324048", name: "TALLAKAYALA ANANTHA LAKSHMI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 5, "TG Skills": 30, "CA": 62, "CMA": 87, "DBMS": 78, "ADVERTISING": 79, "BRAND MGT": 95 } } },
+            { id: "bcom_comp_039", rollNumber: "22324049", name: "THOTA BHASKAR SAI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "CA": 46, "CMA": 61, "DBMS": 54, "ADVERTISING": 50, "BRAND MGT": 34 } } },
+            { id: "bcom_comp_040", rollNumber: "22324051", name: "TIRUMANI VENKATESWARA RAO", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 25, "CA": 45, "CMA": 54, "DBMS": 44, "ADVERTISING": 46, "BRAND MGT": 62 } } },
+            { id: "bcom_comp_041", rollNumber: "22324054", name: "VATALA SINDHU PRASAD", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 36, "TG Skills": 38, "CA": 76, "CMA": 77, "DBMS": 81, "ADVERTISING": 88, "BRAND MGT": 93 } } },
+            { id: "bcom_comp_042", rollNumber: "22324055", name: "VEGRAVALLI DINESH", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 40, "CA": 60, "CMA": 43, "DBMS": 64, "ADVERTISING": 59, "BRAND MGT": 66 } } },
+            { id: "bcom_comp_043", rollNumber: "22324056", name: "VEGIREDDY MALLESWARI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 40, "CA": 62, "CMA": 69, "DBMS": 53, "ADVERTISING": 82, "BRAND MGT": 78 } } },
+            { id: "bcom_comp_044", rollNumber: "22324057", name: "YARRAMSETTI SURYA VARALAKSHMI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 38, "CA": 52, "CMA": 68, "DBMS": 74, "ADVERTISING": 84, "BRAND MGT": 83 } } },
+            { id: "bcom_comp_045", rollNumber: "22324058", name: "GUTHIKONDA NIRMALA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 40, "CA": 73, "CMA": 86, "DBMS": 84, "ADVERTISING": 82, "BRAND MGT": 86 } } },
+            { id: "bcom_comp_046", rollNumber: "22324063", name: "ANAGARA PRAVEEN KUMAR", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 32, "CA": 32, "CMA": 29, "DBMS": 19, "ADVERTISING": 48, "BRAND MGT": 48 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} B.Com Computers (Batch 2) students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

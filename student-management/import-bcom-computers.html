@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import BCom Computers</title>
+</head>
+
+<body>
+    <h1>Importing B.Com Computers Data...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            { id: "bcom_comp_001", rollNumber: "22324001", name: "ADAPU SOBHARANI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 40, "CA": 58, "CMA": 62, "DBMS": 66, "ADVERTISING": 79, "BRAND MGT": 71 } } },
+            { id: "bcom_comp_002", rollNumber: "22324002", name: "ALAPATI CHAITANYA MOUNIKA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 32, "CA": 85, "CMA": 56, "DBMS": 63, "ADVERTISING": 62, "BRAND MGT": 82 } } },
+            { id: "bcom_comp_003", rollNumber: "22324006", name: "BATHINA HARIKA", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 40, "CA": 63, "CMA": 71, "DBMS": 73, "ADVERTISING": 78, "BRAND MGT": 83 } } },
+            { id: "bcom_comp_004", rollNumber: "22324007", name: "BODDU HEMANTH", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 40, "CA": 56, "CMA": 64, "DBMS": 78, "ADVERTISING": 66, "BRAND MGT": 89 } } },
+            { id: "bcom_comp_005", rollNumber: "22324008", name: "BONDADA SRINU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 38, "CA": 70, "CMA": 68, "DBMS": 65, "ADVERTISING": 66, "BRAND MGT": 76 } } },
+            { id: "bcom_comp_006", rollNumber: "22324009", name: "CHAVAKULA NANI BABU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 30, "CA": 49, "CMA": 61, "DBMS": 47, "ADVERTISING": 52, "BRAND MGT": 54 } } },
+            { id: "bcom_comp_007", rollNumber: "22324010", name: "CHINTAPALLI DURGA KALYANI", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 38, "CA": 69, "CMA": 74, "DBMS": 46, "ADVERTISING": 61, "BRAND MGT": 82 } } },
+            { id: "bcom_comp_008", rollNumber: "22324012", name: "DEVARLA CHANDRASEKHAR", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 24, "CA": 72, "CMA": 81, "DBMS": 64, "ADVERTISING": 57, "BRAND MGT": 68 } } },
+            { id: "bcom_comp_009", rollNumber: "22324013", name: "DHANIKONDA LEELA PRABHU", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 32, "CA": 64, "CMA": 63, "DBMS": 51, "ADVERTISING": 53, "BRAND MGT": 65 } } },
+            { id: "bcom_comp_010", rollNumber: "22324014", name: "EDUPALLI PURNA CHANDAR", department: "B.Com. - (COMPUTERS)", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 36, "CA": 45, "CMA": 76, "DBMS": 57, "ADVERTISING": 54, "BRAND MGT": 48 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} B.Com Computers students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

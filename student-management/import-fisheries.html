@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Fisheries</title>
+</head>
+
+<body>
+    <h1>Importing B.Sc. Fisheries...</h1>
+    <div id="status">Please wait...</div>
+
+    <script type="module">
+        import { db, collection, doc, setDoc } from './js/firebase-config.js';
+
+        const students = [
+            { id: "fish_001", rollNumber: "32345038", name: "KURUMA NAGARJUNA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 30, "Fisheries-M9": 120, "Fisheries-M10": 123, "Fisheries-M11": 133, "Minor-III": 95, "Minor-IV": 105 } } },
+            { id: "fish_002", rollNumber: "32345040", name: "MOGILINEELA VAMSI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 32, "Fisheries-M9": 116, "Fisheries-M10": 130, "Fisheries-M11": 139, "Minor-III": 100, "Minor-IV": 129 } } },
+            { id: "fish_003", rollNumber: "32345041", name: "MOHAMMAD AFSIN", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 36, "Fisheries-M9": 131, "Fisheries-M10": 142, "Fisheries-M11": 138, "Minor-III": 129, "Minor-IV": 129 } } },
+            { id: "fish_004", rollNumber: "32345042", name: "MORTHA LIKHITHA CHOWDARY", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 40, "TG Skills": 45, "Fisheries-M9": 137, "Fisheries-M10": 136, "Fisheries-M11": 145, "Minor-III": 114, "Minor-IV": 116 } } },
+            { id: "fish_005", rollNumber: "32345043", name: "MUNNANGI ASHOK", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 39, "TG Skills": 40, "Fisheries-M9": 129, "Fisheries-M10": 140, "Fisheries-M11": 133, "Minor-III": 124, "Minor-IV": 114 } } },
+            { id: "fish_006", rollNumber: "32345044", name: "MUTTAMAPALLI UDAY KUMAR", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 30, "Fisheries-M9": 119, "Fisheries-M10": 123, "Fisheries-M11": 123, "Minor-III": 112, "Minor-IV": 101 } } },
+            { id: "fish_007", rollNumber: "32345045", name: "NADAKUDUTI HAREESH", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 24, "Fisheries-M9": 64, "Fisheries-M10": 72, "Fisheries-M11": 60, "Minor-III": 60, "Minor-IV": 67 } } },
+            { id: "fish_008", rollNumber: "32345046", name: "PAGOLU LEELA VENKATA SIVA TEJA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 41, "Fisheries-M9": 123, "Fisheries-M10": 134, "Fisheries-M11": 141, "Minor-III": 106, "Minor-IV": 113 } } },
+            { id: "fish_009", rollNumber: "32345047", name: "PALAPARTHI JYOTHSNA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 40, "TG Skills": 43, "Fisheries-M9": 132, "Fisheries-M10": 146, "Fisheries-M11": 144, "Minor-III": 125, "Minor-IV": 126 } } },
+            { id: "fish_010", rollNumber: "32345048", name: "VALLA BHASKARA RAO", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 27, "Fisheries-M9": 101, "Fisheries-M10": 119, "Fisheries-M11": 126, "Minor-III": 109, "Minor-IV": 116 } } },
+
+            { id: "fish_011", rollNumber: "32345027", name: "KANCHU SAI KIRAN", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 30, "Fisheries-M9": 125, "Fisheries-M10": 120, "Fisheries-M11": 131, "Minor-III": 119, "Minor-IV": 118 } } },
+            { id: "fish_012", rollNumber: "32345028", name: "KANURI RAHUL VIJAYA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 34, "Fisheries-M9": 123, "Fisheries-M10": 122, "Fisheries-M11": 138, "Minor-III": 114, "Minor-IV": 116 } } },
+            { id: "fish_013", rollNumber: "32345029", name: "KARLAPALLI LOKITA CHANDRIKA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 38, "Fisheries-M9": 132, "Fisheries-M10": 136, "Fisheries-M11": 145, "Minor-III": 122, "Minor-IV": 108 } } },
+            { id: "fish_014", rollNumber: "32345031", name: "KOLA MOHAN KUMAR", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 34, "Fisheries-M9": 124, "Fisheries-M10": 133, "Fisheries-M11": 136, "Minor-III": 114, "Minor-IV": 117 } } },
+            { id: "fish_015", rollNumber: "32345032", name: "KOLLATI DHANALAKSHMI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 38, "TG Skills": 45, "Fisheries-M9": 135, "Fisheries-M10": 136, "Fisheries-M11": 145, "Minor-III": 135, "Minor-IV": 117 } } },
+            { id: "fish_016", rollNumber: "32345033", name: "KOPANATHI KAVYA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 38, "Fisheries-M9": 123, "Fisheries-M10": 133, "Fisheries-M11": 143, "Minor-III": 126, "Minor-IV": 129 } } },
+            { id: "fish_017", rollNumber: "32345034", name: "KOVELAPALLI LATHA SRI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 40, "Fisheries-M9": 139, "Fisheries-M10": 140, "Fisheries-M11": 144, "Minor-III": 129, "Minor-IV": 131 } } },
+            { id: "fish_018", rollNumber: "32345035", name: "KRAPA DHARMENDAR", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 42, "Fisheries-M9": 107, "Fisheries-M10": 129, "Fisheries-M11": 141, "Minor-III": 120, "Minor-IV": 124 } } },
+            { id: "fish_019", rollNumber: "32345036", name: "KOPANATHI KRUPANAYAK", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 30, "Fisheries-M9": 103, "Fisheries-M10": 112, "Fisheries-M11": 126, "Minor-III": 111, "Minor-IV": 109 } } },
+            { id: "fish_020", rollNumber: "32345037", name: "KRAPA DEENA BABU", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 38, "Fisheries-M9": 119, "Fisheries-M10": 134, "Fisheries-M11": 139, "Minor-III": 100, "Minor-IV": 125 } } },
+
+            { id: "fish_021", rollNumber: "32345049", name: "PALAPARTHI T U LA SRIKANTH", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 0, "Fisheries-M9": 28, "Fisheries-M10": 18, "Fisheries-M11": 10, "Minor-III": 10, "Minor-IV": 15 } } },
+            { id: "fish_022", rollNumber: "32345050", name: "PATTULA NANDINI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 28, "Fisheries-M9": 124, "Fisheries-M10": 134, "Fisheries-M11": 130, "Minor-III": 111, "Minor-IV": 126 } } },
+            { id: "fish_023", rollNumber: "32345053", name: "SAMAN THIOCHANA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 40, "Fisheries-M9": 128, "Fisheries-M10": 140, "Fisheries-M11": 139, "Minor-III": 127, "Minor-IV": 132 } } },
+            { id: "fish_024", rollNumber: "32345055", name: "SAMIDI RANI SAMAKCHATI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 30, "Fisheries-M9": 130, "Fisheries-M10": 135, "Fisheries-M11": 130, "Minor-III": 121, "Minor-IV": 120 } } },
+            { id: "fish_025", rollNumber: "32345056", name: "SANDIPAM PUJITHA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 40, "Fisheries-M9": 133, "Fisheries-M10": 135, "Fisheries-M11": 143, "Minor-III": 130, "Minor-IV": 130 } } },
+            { id: "fish_026", rollNumber: "32345057", name: "SATHIVADA VENKATA RAMANAMMA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 34, "Fisheries-M9": 131, "Fisheries-M10": 130, "Fisheries-M11": 136, "Minor-III": 119, "Minor-IV": 119 } } },
+            { id: "fish_027", rollNumber: "32345058", name: "SHAIK SHUBERA HUSSAIN", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 30, "Fisheries-M9": 73, "Fisheries-M10": 73, "Fisheries-M11": 79, "Minor-III": 54, "Minor-IV": 69 } } },
+            { id: "fish_028", rollNumber: "32345059", name: "TADEPALLI MERCY", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 43, "TG Skills": 45, "Fisheries-M9": 139, "Fisheries-M10": 146, "Fisheries-M11": 148, "Minor-III": 136, "Minor-IV": 150 } } },
+            { id: "fish_029", rollNumber: "32345060", name: "THOTA GANESH", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 38, "Fisheries-M9": 122, "Fisheries-M10": 125, "Fisheries-M11": 128, "Minor-III": 131, "Minor-IV": 113 } } },
+            { id: "fish_030", rollNumber: "32345061", name: "THOTA RAMASWAMY", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 35, "Fisheries-M9": 130, "Fisheries-M10": 147, "Fisheries-M11": 144, "Minor-III": 125, "Minor-IV": 125 } } },
+
+            { id: "fish_031", rollNumber: "32345063", name: "VENDRA ABHI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 34, "Fisheries-M9": 118, "Fisheries-M10": 130, "Fisheries-M11": 133, "Minor-III": 106, "Minor-IV": 94 } } },
+            { id: "fish_032", rollNumber: "32345064", name: "YARRAMREDDY DHARMA VARAD", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 34, "Fisheries-M9": 118, "Fisheries-M10": 115, "Fisheries-M11": 110, "Minor-III": 105, "Minor-IV": 79 } } },
+            { id: "fish_033", rollNumber: "32345065", name: "DODDI VAMSI KUMAR", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 38, "Fisheries-M9": 108, "Fisheries-M10": 125, "Fisheries-M11": 132, "Minor-III": 96, "Minor-IV": 99 } } },
+            { id: "fish_034", rollNumber: "32345067", name: "JANNEPALLI AKHILA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 38, "Fisheries-M9": 111, "Fisheries-M10": 126, "Fisheries-M11": 137, "Minor-III": 92, "Minor-IV": 84 } } },
+            { id: "fish_035", rollNumber: "32345068", name: "SHAIK MUNEER AHAMAD", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 36, "Fisheries-M9": 59, "Fisheries-M10": 114, "Fisheries-M11": 84, "Minor-III": 57, "Minor-IV": 41 } } },
+            { id: "fish_036", rollNumber: "32345069", name: "YARAMALA SHIREESHA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 24, "Fisheries-M9": 48, "Fisheries-M10": 47, "Fisheries-M11": 45, "Minor-III": 39, "Minor-IV": 38 } } },
+            { id: "fish_037", rollNumber: "32345070", name: "KONANKI SRITRJA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 20, "Fisheries-M9": 30, "Fisheries-M10": 28, "Fisheries-M11": 37, "Minor-III": 42, "Minor-IV": 40 } } },
+            { id: "fish_038", rollNumber: "32345071", name: "THOLAPU PRADEEP", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 26, "Fisheries-M9": 115, "Fisheries-M10": 125, "Fisheries-M11": 134, "Minor-III": 115, "Minor-IV": 102 } } },
+            { id: "fish_039", rollNumber: "32345072", name: "DUDEKULA BEEBI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 26, "Fisheries-M9": 67, "Fisheries-M10": 66, "Fisheries-M11": 75, "Minor-III": 40, "Minor-IV": 57 } } },
+            { id: "fish_040", rollNumber: "32345074", name: "JEELAGANI MANN KANTA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 26, "Fisheries-M9": 126, "Fisheries-M10": 131, "Fisheries-M11": 122, "Minor-III": 88, "Minor-IV": 94 } } },
+
+            { id: "fish_041", rollNumber: "32345076", name: "KONDAL RAHUL BABU", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 27, "TG Skills": 26, "Fisheries-M9": 116, "Fisheries-M10": 112, "Fisheries-M11": 133, "Minor-III": 107, "Minor-IV": 81 } } },
+            { id: "fish_042", rollNumber: "32345077", name: "DANDUPROLU KARTHIK", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 24, "Fisheries-M9": 98, "Fisheries-M10": 103, "Fisheries-M11": 119, "Minor-III": 103, "Minor-IV": 99 } } },
+            { id: "fish_043", rollNumber: "32345079", name: "PURURA DHANVITHA", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 38, "TG Skills": 35, "Fisheries-M9": 141, "Fisheries-M10": 143, "Fisheries-M11": 144, "Minor-III": 130, "Minor-IV": 122 } } },
+            { id: "fish_044", rollNumber: "32345080", name: "KONDA VAMSI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 25, "Fisheries-M9": 65, "Fisheries-M10": 49, "Fisheries-M11": 58, "Minor-III": 62, "Minor-IV": 35 } } },
+            { id: "fish_045", rollNumber: "32345082", name: "POSAPALLI NAVEEN KUMAR", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 27, "Fisheries-M9": 75, "Fisheries-M10": 102, "Fisheries-M11": 117, "Minor-III": 75, "Minor-IV": 90 } } },
+            { id: "fish_046", rollNumber: "32345083", name: "KANDUKURI RAKESH KUMAR", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 27, "Fisheries-M9": 108, "Fisheries-M10": 127, "Fisheries-M11": 134, "Minor-III": 95, "Minor-IV": 92 } } },
+            { id: "fish_047", rollNumber: "32345084", name: "GARIKAPATI PREM KISHORE", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 25, "Fisheries-M9": 120, "Fisheries-M10": 116, "Fisheries-M11": 118, "Minor-III": 88, "Minor-IV": 90 } } },
+            { id: "fish_048", rollNumber: "32345085", name: "NEELAPALA RAJESH", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 0, "Fisheries-M9": 20, "Fisheries-M10": 20, "Fisheries-M11": 10, "Minor-III": 10, "Minor-IV": 10 } } },
+            { id: "fish_049", rollNumber: "32345086", name: "GUDETI SNEHA SREE KEERTHI", department: "B.Sc. - Fisheries", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 33, "Fisheries-M9": 119, "Fisheries-M10": 130, "Fisheries-M11": 141, "Minor-III": 113, "Minor-IV": 110 } } }
+        ];
+
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} Fisheries students!`;
+                console.log("Import success");
+            } catch (error) {
+                console.error("Import failed: ", error);
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

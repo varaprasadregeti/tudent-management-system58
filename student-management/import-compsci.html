@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Computer Science</title>
+</head>
+
+<body>
+    <h1>Importing B.Sc. Computer Science Data...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            // Page 3
+            { id: "cs_001", rollNumber: "32343001", name: "ATIMURI RAVI TEJA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 26, "Comp.Science-M9": 100, "Comp.Science-M10": 93, "Comp.Science-M11": 129, "Minor-III": 105, "Minor-IV": 106 } } },
+            { id: "cs_002", rollNumber: "32343002", name: "ATHULURI NAVYA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 26, "Comp.Science-M9": 84, "Comp.Science-M10": 108, "Comp.Science-M11": 116, "Minor-III": 95, "Minor-IV": 104 } } },
+            { id: "cs_003", rollNumber: "32343003", name: "BANDARU DEVUDU", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 2, "TG Skills": 22, "Comp.Science-M9": 49, "Comp.Science-M10": 51, "Comp.Science-M11": 80, "Minor-III": 10, "Minor-IV": 14 } } },
+            { id: "cs_004", rollNumber: "32343004", name: "BANDI DURGA PRASAD", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 25, "Comp.Science-M9": 70, "Comp.Science-M10": 92, "Comp.Science-M11": 108, "Minor-III": 55, "Minor-IV": 37 } } },
+            { id: "cs_005", rollNumber: "32343005", name: "BEEMANATHI SRUTHI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 25, "Comp.Science-M9": 84, "Comp.Science-M10": 91, "Comp.Science-M11": 100, "Minor-III": 74, "Minor-IV": 37 } } },
+            { id: "cs_006", rollNumber: "32343007", name: "CHAMAKURI SIVA SANKAR", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 23, "Comp.Science-M9": 55, "Comp.Science-M10": 58, "Comp.Science-M11": 57, "Minor-III": 12, "Minor-IV": 17 } } },
+            { id: "cs_007", rollNumber: "32343009", name: "CHELIKOTI KALYAN", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 23, "Comp.Science-M9": 56, "Comp.Science-M10": 64, "Comp.Science-M11": 75, "Minor-III": 45, "Minor-IV": 44 } } },
+            { id: "cs_008", rollNumber: "32343011", name: "CHELLABOYINA PUSHPA RAGINI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 38, "Comp.Science-M9": 116, "Comp.Science-M10": 127, "Comp.Science-M11": 126, "Minor-III": 117, "Minor-IV": 103 } } },
+            { id: "cs_009", rollNumber: "32343012", name: "DONDAPATI BHANU", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 35, "Comp.Science-M9": 121, "Comp.Science-M10": 128, "Comp.Science-M11": 131, "Minor-III": 88, "Minor-IV": 54 } } },
+
+            // Page 4
+            { id: "cs_010", rollNumber: "32343014", name: "GUNABOINA KARUNA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 33, "Comp.Science-M9": 106, "Comp.Science-M10": 117, "Comp.Science-M11": 136, "Minor-III": 96, "Minor-IV": 91 } } },
+            { id: "cs_011", rollNumber: "32343015", name: "GUBBALA LAKSHMI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 36, "TG Skills": 40, "Comp.Science-M9": 124, "Comp.Science-M10": 130, "Comp.Science-M11": 138, "Minor-III": 91, "Minor-IV": 77 } } },
+            { id: "cs_012", rollNumber: "32343017", name: "GURALA KRISHNA SANKAR", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 25, "Comp.Science-M9": 105, "Comp.Science-M10": 98, "Comp.Science-M11": 116, "Minor-III": 79, "Minor-IV": 74 } } },
+            { id: "cs_013", rollNumber: "32343018", name: "GUNTI DEVI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 40, "Comp.Science-M9": 122, "Comp.Science-M10": 108, "Comp.Science-M11": 124, "Minor-III": 77, "Minor-IV": 76 } } },
+            { id: "cs_014", rollNumber: "32343022", name: "JAMBARI KANAKAVALLI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 27, "Comp.Science-M9": 86, "Comp.Science-M10": 94, "Comp.Science-M11": 118, "Minor-III": 79, "Minor-IV": 101 } } },
+            { id: "cs_015", rollNumber: "32343023", name: "JINUU SAI MANIKANTA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 25, "Comp.Science-M9": 64, "Comp.Science-M10": 87, "Comp.Science-M11": 113, "Minor-III": 30, "Minor-IV": 45 } } },
+            { id: "cs_016", rollNumber: "32343024", name: "JINKA VENKATESH", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 4, "TG Skills": 25, "Comp.Science-M9": 79, "Comp.Science-M10": 79, "Comp.Science-M11": 118, "Minor-III": 54, "Minor-IV": 62 } } },
+            { id: "cs_017", rollNumber: "32343025", name: "KADALI SOWJANYA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 32, "Comp.Science-M9": 119, "Comp.Science-M10": 119, "Comp.Science-M11": 127, "Minor-III": 81, "Minor-IV": 75 } } },
+            { id: "cs_018", rollNumber: "32343026", name: "KALAGAPUDI SANDEEP", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 25, "Comp.Science-M9": 64, "Comp.Science-M10": 72, "Comp.Science-M11": 101, "Minor-III": 63, "Minor-IV": 55 } } },
+
+            // Page 5
+            { id: "cs_019", rollNumber: "32343028", name: "KAMATAM SURYA KRISHNA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 0, "Comp.Science-M9": 66, "Comp.Science-M10": 90, "Comp.Science-M11": 109, "Minor-III": 74, "Minor-IV": 49 } } },
+            { id: "cs_020", rollNumber: "32343029", name: "KAMIREDDY VENKATA RAMANAMMA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 41, "TG Skills": 40, "Comp.Science-M9": 139, "Comp.Science-M10": 148, "Comp.Science-M11": 149, "Minor-III": 145, "Minor-IV": 150 } } },
+            { id: "cs_021", rollNumber: "32343030", name: "KASANA PRASAD", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 23, "Comp.Science-M9": 87, "Comp.Science-M10": 48, "Comp.Science-M11": 64, "Minor-III": 89, "Minor-IV": 88 } } },
+            { id: "cs_022", rollNumber: "32343031", name: "KATTULA VAMSI KRISHNA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "Comp.Science-M9": 66, "Comp.Science-M10": 77, "Comp.Science-M11": 107, "Minor-III": 91, "Minor-IV": 89 } } },
+            { id: "cs_023", rollNumber: "32343032", name: "KILARIPU SRI MADHAV", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 34, "Comp.Science-M9": 88, "Comp.Science-M10": 104, "Comp.Science-M11": 120, "Minor-III": 75, "Minor-IV": 84 } } },
+            { id: "cs_024", rollNumber: "32343036", name: "KOTHAPALLI SRAVANI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 34, "Comp.Science-M9": 120, "Comp.Science-M10": 132, "Comp.Science-M11": 125, "Minor-III": 75, "Minor-IV": 95 } } },
+            { id: "cs_025", rollNumber: "32343037", name: "KURELLA ANANTHA LAKSHM", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 39, "Comp.Science-M9": 116, "Comp.Science-M10": 123, "Comp.Science-M11": 137, "Minor-III": 78, "Minor-IV": 77 } } },
+            { id: "cs_026", rollNumber: "32343039", name: "LAKKAMSETTI SURYANARAYANA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 28, "Comp.Science-M9": 89, "Comp.Science-M10": 107, "Comp.Science-M11": 145, "Minor-III": 106, "Minor-IV": 113 } } },
+            { id: "cs_027", rollNumber: "32343041", name: "MADAKA NAGA SAI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 25, "Comp.Science-M9": 30, "Comp.Science-M10": 59, "Comp.Science-M11": 74, "Minor-III": 83, "Minor-IV": 100 } } },
+
+            // Page 6
+            { id: "cs_028", rollNumber: "32343042", name: "MAMIDI BULLA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 40, "Comp.Science-M9": 119, "Comp.Science-M10": 122, "Comp.Science-M11": 136, "Minor-III": 89, "Minor-IV": 95 } } },
+            { id: "cs_029", rollNumber: "32343043", name: "MAMIDISETTY CHALAPATHI S LAKSHMANA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 24, "Comp.Science-M9": 87, "Comp.Science-M10": 105, "Comp.Science-M11": 123, "Minor-III": 76, "Minor-IV": 88 } } },
+            { id: "cs_030", rollNumber: "32343046", name: "MOHAMMAD THEEMA", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 42, "TG Skills": 45, "Comp.Science-M9": 117, "Comp.Science-M10": 127, "Comp.Science-M11": 130, "Minor-III": 98, "Minor-IV": 100 } } },
+            { id: "cs_031", rollNumber: "32343047", name: "MUSALI JAYASRI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 40, "Comp.Science-M9": 123, "Comp.Science-M10": 124, "Comp.Science-M11": 136, "Minor-III": 94, "Minor-IV": 99 } } },
+            { id: "cs_032", rollNumber: "32343049", name: "PALAAKU RAAJESH SANKAR", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "Comp.Science-M9": 70, "Comp.Science-M10": 78, "Comp.Science-M11": 110, "Minor-III": 59, "Minor-IV": 54 } } },
+            { id: "cs_033", rollNumber: "32343050", name: "PANCHU RAAJESH SANKAR", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 30, "Comp.Science-M9": 97, "Comp.Science-M10": 104, "Comp.Science-M11": 116, "Minor-III": 63, "Minor-IV": 71 } } },
+            { id: "cs_034", rollNumber: "32343051", name: "PANDI BHAVANI PRASAD", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 22, "Comp.Science-M9": 16, "Comp.Science-M10": 24, "Comp.Science-M11": 31, "Minor-III": 25, "Minor-IV": 7 } } },
+            { id: "cs_035", rollNumber: "32343053", name: "PARASA RAMESH", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 26, "Comp.Science-M9": 79, "Comp.Science-M10": 91, "Comp.Science-M11": 94, "Minor-III": 67, "Minor-IV": 72 } } },
+            { id: "cs_036", rollNumber: "32343056", name: "PERAVALLI HEMA SRI", department: "B.Sc. - Computer Science", role: "student", semesters: { sem4: { "IG MDC": 39, "TG Skills": 44, "Comp.Science-M9": 112, "Comp.Science-M10": 119, "Comp.Science-M11": 136, "Minor-III": 64, "Minor-IV": 70 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} Computer Science students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

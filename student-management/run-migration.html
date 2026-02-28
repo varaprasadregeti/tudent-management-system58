@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Migrate Data</title>
+</head>
+
+<body>
+    <h1>Migrating old data to new Relational Architecture...</h1>
+    <div id="status">Starting...</div>
+    <script type="module">
+        import { db, doc, getDocs, setDoc, addDoc, updateDoc, collection } from './js/firebase-config.js';
+        import { getSubjects } from './js/syllabus.js';
+
+        async function runMigration() {
+            try {
+                document.getElementById('status').innerText = "Fetching students...";
+                const studentsSnap = await getDocs(collection(db, 'students'));
+                const students = [];
+                studentsSnap.forEach(s => students.push({ id: s.id, ...s.data() }));
+
+                // 1. Get unique departments
+                const depts = [...new Set(students.map(s => s.department).filter(Boolean))];
+                document.getElementById('status').innerText = `Found ${depts.length} unique departments. Creating them...`;
+
+                const deptMap = {}; // { 'B.Sc. - Zoology': 'doc_id' }
+                for (const d of depts) {
+                    const docRef = await addDoc(collection(db, 'departments'), {
+                        departmentName: d,
+                        departmentCode: d.substring(0, 10).toUpperCase().replace(/\s/g, ''),
+                        createdAt: new Date().toISOString()
+                    });
+                    deptMap[d] = docRef.id;
+                }
+
+                // 2. Create Semesters (Assuming only Sem 4 exists based on data, but let's make 1-6 just in case)
+                document.getElementById('status').innerText = `Creating Semesters...`;
+                const semMap = {}; // { 'sem4': 'doc_id' }
+                for (let i = 1; i <= 6; i++) {
+                    const docRef = await addDoc(collection(db, 'semesters'), {
+                        semesterName: `Semester ${i}`,
+                        semesterNumber: i.toString(),
+                        createdAt: new Date().toISOString()
+                    });
+                    semMap[`sem${i}`] = docRef.id;
+                }
+
+                // 3. Create Subjects based on syllabus.js
+                document.getElementById('status').innerText = `Creating Subjects...`;
+                const subjectMap = {}; // { 'deptId_semId_subjectName': 'doc_id' }
+                for (const d of depts) {
+                    const deptId = deptMap[d];
+                    // we only have subjects for sem4 right now in syllabus.js imports
+                    const subjs = getSubjects(d, 'sem4');
+                    const semId = semMap['sem4'];
+
+                    for (const subName of subjs) {
+                        const docRef = await addDoc(collection(db, 'subjects'), {
+                            subjectName: subName,
+                            subjectCode: subName.substring(0, 8).toUpperCase().replace(/\s/g, ''),
+                            departmentId: deptId,
+                            semesterId: semId,
+                            createdAt: new Date().toISOString()
+                        });
+                        subjectMap[`${deptId}_${semId}_${subName}`] = docRef.id;
+                    }
+                }
+
+                // 4. Migrate Students & Marks
+                document.getElementById('status').innerText = `Migrating Marks & Updating Students...`;
+                let marksCount = 0;
+
+                for (const st of students) {
+                    if (st.role === 'admin') continue;
+
+                    const deptId = deptMap[st.department];
+                    // We assign them to Semester 4 actively as that's what was imported
+                    const currentSemId = semMap['sem4'];
+
+                    if (st.semesters) {
+                        // Extract marks
+                        for (const semKey of Object.keys(st.semesters)) { // e.g., 'sem4'
+                            const smId = semMap[semKey];
+                            if (!smId) continue;
+
+                            const marksObj = st.semesters[semKey];
+                            for (const [subName, markVal] of Object.entries(marksObj)) {
+                                if (markVal === undefined || markVal === null || markVal === 0) continue; // skip empty
+
+                                const subKey = `${deptId}_${smId}_${subName}`;
+                                const subId = subjectMap[subKey];
+
+                                if (subId) {
+                                    await addDoc(collection(db, 'marks'), {
+                                        studentId: st.id,
+                                        departmentId: deptId,
+                                        semesterId: smId,
+                                        subjectId: subId,
+                                        marks: parseInt(markVal) || 0,
+                                        createdAt: new Date().toISOString()
+                                    });
+                                    marksCount++;
+                                }
+                            }
+                        }
+                    }
+
+                    // Update student doc to new format
+                    await updateDoc(doc(db, 'students', st.id), {
+                        departmentId: deptId,
+                        semesterId: currentSemId, // Active semester
+                        // We intentionally leave 'semesters' for now to avoid breaking anything mid-migration, or we can delete it. We'll leave it as legacy fallback.
+                    });
+                }
+
+                document.getElementById('status').innerText = `Migration Complete! Created ${marksCount} marks records linked relationally.`;
+
+            } catch (e) {
+                console.error(e);
+                document.getElementById('status').innerText = `Error: ${e.message}`;
+            }
+        }
+
+        runMigration();
+    </script>
+</body>
+
+</html>

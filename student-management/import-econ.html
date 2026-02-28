@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Economics</title>
+</head>
+
+<body>
+    <h1>Importing B.A. Economics Data...</h1>
+    <div id="status">Please wait...</div>
+
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+
+        const students = [
+            { id: "econ_001", rollNumber: "12315001", name: "AKENA PRAVEEN BABU", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_002", rollNumber: "12315002", name: "CHINTA SWARNA LATHA", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_003", rollNumber: "12315003", name: "GUDLA CHARAN SAI TEJA", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 21, "Economics-M9": 54, "Economics-M10": 49, "Economics-M11": 48, "SW-Minor-III": 52, "SW-Minor-IV": 56 } } },
+            { id: "econ_004", rollNumber: "12315004", name: "JADDU PAVANESWAR", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 20, "Economics-M9": 52, "Economics-M10": 53, "Economics-M11": 51, "SW-Minor-III": 63, "SW-Minor-IV": 60 } } },
+            { id: "econ_005", rollNumber: "12315005", name: "MALLIDI PRASANTH SAI SURESH REDDY", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_006", rollNumber: "12315006", name: "MINDALA MARY", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_007", rollNumber: "12315007", name: "NAGAMALATHI KOPPULA", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_008", rollNumber: "12315008", name: "PARIMKAYALA PAVAN KALYAN", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_009", rollNumber: "12315009", name: "SADE RATNA KUMARI", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_010", rollNumber: "12315010", name: "SORRA HANUMANTHU", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_011", rollNumber: "12315011", name: "TIRUMANI SRIHARI", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_012", rollNumber: "12315012", name: "CHINTADA VENKATA ABHILASH", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: { "IG MDC": 43, "TG Skills": 30, "Economics-M9": 88, "Economics-M10": 80, "Economics-M11": 88, "SW-Minor-III": 93, "SW-Minor-IV": 93 } } },
+            { id: "econ_013", rollNumber: "12315013", name: "kagitha v ramana rao", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: {} } },
+            { id: "econ_014", rollNumber: "12315014", name: "V. GAYATHRI", department: "B.A. - ECONOMICS", role: "student", semesters: { sem4: { "IG MDC": 41, "TG Skills": 23, "Economics-M9": 74, "Economics-M10": 68, "Economics-M11": 75, "SW-Minor-III": 88, "SW-Minor-IV": 87 } } }
+        ];
+
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} Economics students!`;
+                console.log("Import success");
+            } catch (error) {
+                console.error("Import failed: ", error);
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

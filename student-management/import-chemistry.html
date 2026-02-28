@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Chemistry</title>
+</head>
+
+<body>
+    <h1>Importing B.Sc. Chemistry Data...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            { id: "chem_001", rollNumber: "32341001", name: "ALAPATI RAMA MANI", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 45, "Chemistry-M9": 136, "Chemistry-M10": 135, "Chemistry-M11": 126, "Minor-III": 137, "Minor-IV": 141 } } },
+            { id: "chem_002", rollNumber: "32341003", name: "DONADRI SINDHU", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 38, "Chemistry-M9": 134, "Chemistry-M10": 134, "Chemistry-M11": 135, "Minor-III": 128, "Minor-IV": 141 } } },
+            { id: "chem_003", rollNumber: "32341004", name: "KADIMISETT SUMITRA", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 38, "Chemistry-M9": 110, "Chemistry-M10": 104, "Chemistry-M11": 118, "Minor-III": 95, "Minor-IV": 119 } } },
+            { id: "chem_004", rollNumber: "32341005", name: "KAREENA LAMA", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 40, "Chemistry-M9": 130, "Chemistry-M10": 135, "Chemistry-M11": 117, "Minor-III": 110, "Minor-IV": 119 } } },
+            { id: "chem_005", rollNumber: "32341006", name: "KOKKIRI APPALARAJU", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 40, "Chemistry-M9": 109, "Chemistry-M10": 115, "Chemistry-M11": 114, "Minor-III": 61, "Minor-IV": 60 } } },
+            { id: "chem_006", rollNumber: "32341007", name: "KOMMARA NAGA NALINAMUKHI", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "Chemistry-M9": 135, "Chemistry-M10": 126, "Chemistry-M11": 125, "Minor-III": 110, "Minor-IV": 117 } } },
+            { id: "chem_007", rollNumber: "32341008", name: "NAGIDI PUSHPA RENI", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 30, "Chemistry-M9": 131, "Chemistry-M10": 120, "Chemistry-M11": 125, "Minor-III": 109, "Minor-IV": 110 } } },
+            { id: "chem_008", rollNumber: "32341011", name: "POLAM GIRI BABURAO", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 25, "Chemistry-M9": 101, "Chemistry-M10": 101, "Chemistry-M11": 117, "Minor-III": 94, "Minor-IV": 108 } } },
+            { id: "chem_009", rollNumber: "32341012", name: "POTHURU ARUPRAVEEN", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 30, "Chemistry-M9": 135, "Chemistry-M10": 128, "Chemistry-M11": 128, "Minor-III": 114, "Minor-IV": 123 } } },
+            { id: "chem_010", rollNumber: "32341014", name: "SHAIK NIYAZ ALI", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 5, "TG Skills": 30, "Chemistry-M9": 124, "Chemistry-M10": 119, "Chemistry-M11": 120, "Minor-III": 122, "Minor-IV": 99 } } },
+            { id: "chem_011", rollNumber: "32341015", name: "TADI LALITHA", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 37, "Chemistry-M9": 135, "Chemistry-M10": 112, "Chemistry-M11": 122, "Minor-III": 105, "Minor-IV": 121 } } },
+            { id: "chem_012", rollNumber: "32341016", name: "RAGU GOWTHAM", department: "B.Sc. - CHEMISTRY", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 25, "Chemistry-M9": 121, "Chemistry-M10": 109, "Chemistry-M11": 99, "Minor-III": 40, "Minor-IV": 21 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} Chemistry students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

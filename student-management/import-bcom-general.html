@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import BCom General</title>
+</head>
+
+<body>
+    <h1>Importing B.Com General Data...</h1>
+    <div id="status">Please wait...</div>
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+        const students = [
+            // Page 1
+            { id: "bcom_gen_001", rollNumber: "22321004", name: "BETHALA PRADEEP", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 23, "CA": 52, "CMA": 57, "AUDITING": 62, "ADVERTISING": 63, "BRAND MGT": 67 } } },
+            { id: "bcom_gen_002", rollNumber: "22321006", name: "BOORAGA JOHN BABU", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 20, "CA": 45, "CMA": 46, "AUDITING": 47, "ADVERTISING": 53, "BRAND MGT": 52 } } },
+            { id: "bcom_gen_003", rollNumber: "22321007", name: "BUNGA KARTHIK", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 25, "CA": 45, "CMA": 48, "AUDITING": 54, "ADVERTISING": 60, "BRAND MGT": 76 } } },
+            { id: "bcom_gen_004", rollNumber: "22321008", name: "CHIGURUPATI RAJA SEKHAR", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 6, "TG Skills": 6, "CA": 16, "CMA": 20, "AUDITING": 26, "ADVERTISING": 22, "BRAND MGT": 29 } } },
+            { id: "bcom_gen_005", rollNumber: "22321009", name: "CHIKKA RAMESH", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 28, "CA": 60, "CMA": 60, "AUDITING": 66, "ADVERTISING": 73, "BRAND MGT": 89 } } },
+            { id: "bcom_gen_006", rollNumber: "22321011", name: "CHILLIMUNTHA SASI KUMAR", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 23, "CA": 61, "CMA": 45, "AUDITING": 43, "ADVERTISING": 51, "BRAND MGT": 50 } } },
+            { id: "bcom_gen_007", rollNumber: "22321016", name: "GUDALA MANJUNADHA", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 30, "CA": 64, "CMA": 50, "AUDITING": 73, "ADVERTISING": 79, "BRAND MGT": 67 } } },
+            { id: "bcom_gen_008", rollNumber: "22321017", name: "GUMMADI MOUNIKA", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 40, "CA": 73, "CMA": 75, "AUDITING": 64, "ADVERTISING": 69, "BRAND MGT": 74 } } },
+            { id: "bcom_gen_009", rollNumber: "22321018", name: "GUTTULA YUVA KISHORE", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 28, "CA": 68, "CMA": 34, "AUDITING": 76, "ADVERTISING": 53, "BRAND MGT": 55 } } },
+            { id: "bcom_gen_010", rollNumber: "22321020", name: "JANGAM SUNANDA", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 25, "CA": 45, "CMA": 49, "AUDITING": 58, "ADVERTISING": 55, "BRAND MGT": 63 } } },
+            { id: "bcom_gen_011", rollNumber: "22321021", name: "KADALI UDAY KIRAN", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 21, "CA": 50, "CMA": 22, "AUDITING": 28, "ADVERTISING": 26, "BRAND MGT": 35 } } },
+
+            // Page 2 (image 3)
+            { id: "bcom_gen_012", rollNumber: "22321023", name: "KALARI KAVERI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 39, "TG Skills": 40, "CA": 80, "CMA": 71, "AUDITING": 62, "ADVERTISING": 71, "BRAND MGT": 80 } } },
+            { id: "bcom_gen_013", rollNumber: "22321024", name: "KARUNA SIDDHANI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 32, "TG Skills": 36, "CA": 58, "CMA": 66, "AUDITING": 70, "ADVERTISING": 76, "BRAND MGT": 86 } } },
+            { id: "bcom_gen_014", rollNumber: "22321028", name: "KONUKU VANAJA RATNA LAKSHMI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 27, "TG Skills": 30, "CA": 42, "CMA": 47, "AUDITING": 44, "ADVERTISING": 53, "BRAND MGT": 50 } } },
+            { id: "bcom_gen_015", rollNumber: "22321029", name: "KOPPARTHI CHENNA KESAVA", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "CA": 20, "CMA": 40, "AUDITING": 35, "ADVERTISING": 40, "BRAND MGT": 20 } } },
+            { id: "bcom_gen_016", rollNumber: "22321030", name: "KOPPARTHI SAI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 22, "CA": 19, "CMA": 36, "AUDITING": 26, "ADVERTISING": 37, "BRAND MGT": 35 } } },
+            { id: "bcom_gen_017", rollNumber: "22321035", name: "MOKA LAKSHMI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 0, "CA": 24, "CMA": 30, "AUDITING": 25, "ADVERTISING": 29, "BRAND MGT": 30 } } },
+            { id: "bcom_gen_018", rollNumber: "22321036", name: "MOLLI RAVI KISHORE", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 23, "CA": 46, "CMA": 53, "AUDITING": 54, "ADVERTISING": 27, "BRAND MGT": 38 } } },
+            { id: "bcom_gen_019", rollNumber: "22321038", name: "MUDGALLA PRAVEEN KUMAR", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 21, "TG Skills": 35, "CA": 46, "CMA": 65, "AUDITING": 72, "ADVERTISING": 65, "BRAND MGT": 68 } } },
+            { id: "bcom_gen_020", rollNumber: "22321039", name: "MYNAM SANDHYA RANI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 32, "CA": 57, "CMA": 59, "AUDITING": 59, "ADVERTISING": 69, "BRAND MGT": 84 } } },
+            { id: "bcom_gen_021", rollNumber: "22321041", name: "PANDI MADHURI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 35, "CA": 90, "CMA": 81, "AUDITING": 72, "ADVERTISING": 69, "BRAND MGT": 75 } } },
+            { id: "bcom_gen_022", rollNumber: "22321042", name: "PANTAKANI KRUPAVATHI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 0, "CA": 10, "CMA": 10, "AUDITING": 0, "ADVERTISING": 10, "BRAND MGT": 10 } } },
+
+            // Page 3 (image 4)
+            { id: "bcom_gen_023", rollNumber: "22321046", name: "PITTA JESWANTH", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 0, "CA": 10, "CMA": 10, "AUDITING": 0, "ADVERTISING": 10, "BRAND MGT": 10 } } },
+            { id: "bcom_gen_024", rollNumber: "22321051", name: "SAYYAPARAJU SURYA AKASH", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 21, "CA": 40, "CMA": 44, "AUDITING": 37, "ADVERTISING": 40, "BRAND MGT": 23 } } },
+            { id: "bcom_gen_025", rollNumber: "22321052", name: "SHAIK AKBAR AHAMAD", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 27, "CA": 75, "CMA": 74, "AUDITING": 69, "ADVERTISING": 71, "BRAND MGT": 69 } } },
+            { id: "bcom_gen_026", rollNumber: "22321056", name: "TAMPARA MOHAN KUMAR", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 20, "CA": 29, "CMA": 27, "AUDITING": 53, "ADVERTISING": 45, "BRAND MGT": 36 } } },
+            { id: "bcom_gen_027", rollNumber: "22321057", name: "TASUKULA VEERA VENKATA MAHALAKSHMI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 34, "TG Skills": 40, "CA": 76, "CMA": 60, "AUDITING": 67, "ADVERTISING": 67, "BRAND MGT": 69 } } },
+            { id: "bcom_gen_028", rollNumber: "22321058", name: "THENTU REVATHI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 38, "CA": 50, "CMA": 63, "AUDITING": 67, "ADVERTISING": 76, "BRAND MGT": 78 } } },
+            { id: "bcom_gen_029", rollNumber: "22321059", name: "THIRASHULA NAGA SAI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 29, "TG Skills": 38, "CA": 10, "CMA": 10, "AUDITING": 0, "ADVERTISING": 60, "BRAND MGT": 59 } } },
+            { id: "bcom_gen_030", rollNumber: "22321060", name: "UTALAPATI PAVAN TEJA", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "CA": 20, "CMA": 47, "AUDITING": 41, "ADVERTISING": 53, "BRAND MGT": 45 } } },
+            { id: "bcom_gen_031", rollNumber: "22321063", name: "VINJUMURI RAJESH", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 40, "CA": 62, "CMA": 72, "AUDITING": 66, "ADVERTISING": 64, "BRAND MGT": 81 } } },
+            { id: "bcom_gen_032", rollNumber: "22321064", name: "VUYYURU VENKATA BHAVANI LAKSHMI MADHURI", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 43, "TG Skills": 34, "CA": 62, "CMA": 52, "AUDITING": 53, "ADVERTISING": 65, "BRAND MGT": 85 } } },
+            { id: "bcom_gen_033", rollNumber: "22321066", name: "MUCHI SIVAKRISHNA", department: "B.Com. - (GENERAL)", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 30, "CA": 55, "CMA": 65, "AUDITING": 68, "ADVERTISING": 68, "BRAND MGT": 69 } } }
+        ];
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} B.Com General students!`;
+            } catch (error) {
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>

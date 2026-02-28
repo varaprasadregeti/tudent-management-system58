@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks | Admin Panel</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="../images/logo.png" alt="Logo" class="sidebar-logo">
+            <h2>Admin Panel</h2>
+        </div>
+        <div class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="students.html" class="nav-item">
+                <i class="fas fa-user-graduate"></i> Students
+            </a>
+            <a href="departments.html" class="nav-item">
+                <i class="fas fa-building"></i> Departments
+            </a>
+            <a href="semesters.html" class="nav-item">
+                <i class="fas fa-clock"></i> Semesters
+            </a>
+            <a href="subjects.html" class="nav-item">
+                <i class="fas fa-book"></i> Subjects
+            </a>
+            <a href="marks.html" class="nav-item active">
+                <i class="fas fa-chart-bar"></i> Marks
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Manage Marks</h1>
+            <button class="btn-primary" id="addBtn">
+                <i class="fas fa-plus"></i> Add Marks Entry
+            </button>
+        </div>
+
+        <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+            <select id="filterDept" class="form-control" style="max-width: 250px;">
+                <option value="">All Departments</option>
+            </select>
+            <select id="filterSem" class="form-control" style="max-width: 200px;">
+                <option value="">All Semesters</option>
+            </select>
+            <select id="filterSub" class="form-control" style="max-width: 300px;">
+                <option value="">All Subjects</option>
+            </select>
+        </div>
+
+        <div class="loading" id="loadingState">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p>Loading marks data...</p>
+        </div>
+
+        <div class="table-container" id="tableContainer" style="display: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                        <th>Marks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data will be loaded here dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal for Add/Edit -->
+    <div class="modal" id="formModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Mark Entry</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <form id="dataForm">
+                    <input type="hidden" id="docId">
+
+                    <div class="form-group">
+                        <label for="formDept">Department</label>
+                        <select id="formDept" class="form-control" required>
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formSem">Semester</label>
+                        <select id="formSem" class="form-control" required>
+                            <option value="">Select Semester</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formSub">Subject</label>
+                        <select id="formSub" class="form-control" required disabled>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formStudent">Student</label>
+                        <select id="formStudent" class="form-control" required disabled>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marksValue">Marks Scored</label>
+                        <input type="number" id="marksValue" class="form-control" required min="0" max="150"
+                            placeholder="e.g., 85">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelBtn">Cancel</button>
+                <button class="btn-primary" id="saveBtn">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/admin/marks.js"></script>
+</body>
+
+</html>

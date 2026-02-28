@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="images/logo.png" alt="Portal Logo" class="brand-logo">
+            Admin Portal
+        </div>
+        <div>
+            <span id="adminName" style="margin-right: 1rem;"></span>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Student Management</h1>
+            <p>View and manage marks for all registered students.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="label">Total Students</span>
+                <span class="value" id="totalStudents">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Avg Class Performance</span>
+                <span class="value" id="avgPerformance">0%</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Highest Marks</span>
+                <span class="value" id="highestMarks">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Lowest Marks</span>
+                <span class="value" id="lowestMarks">0</span>
+            </div>
+        </div>
+
+        <div class="dashboard-controls"
+            style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="search-box" style="display: flex; gap: 1rem; align-items: center;">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search by name or roll number..."
+                    style="width: 300px; background: var(--surface);">
+                <select id="departmentFilter" class="form-control" style="width: 200px; background: #fff; color: #000;">
+                    <option value="" style="color: #000;">All Departments</option>
+                    <option value="B.A. - ECONOMICS" style="color: #000;">B.A. - ECONOMICS</option>
+                    <option value="B.A. - POLITICS" style="color: #000;">B.A. - POLITICS</option>
+                    <option value="B.Com. - (GENERAL)" style="color: #000;">B.Com. - (GENERAL)</option>
+                    <option value="B.Com. - (COMPUTERS)" style="color: #000;">B.Com. - (COMPUTERS)</option>
+                    <option value="B.Sc. - CHEMISTRY" style="color: #000;">B.Sc. - CHEMISTRY</option>
+                    <option value="B.Sc. - ELECTRONICS" style="color: #000;">B.Sc. - ELECTRONICS</option>
+                    <option value="B.Sc. - Computer Science" style="color: #000;">B.Sc. - Computer Science</option>
+                    <option value="B.Sc. - Zoology" style="color: #000;">B.Sc. - Zoology</option>
+                    <option value="B.Sc. - Fisheries" style="color: #000;">B.Sc. - Fisheries</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="data-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Maths</th>
+                        <th>Physics</th>
+                        <th>Chemistry</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <tr>
+                        <td colspan="9" style="text-align: center;">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit Marks Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Marks</h2>
+                <button class="btn-close" id="closeModal">&times;</button>
+            </div>
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);" id="editStudentName"></p>
+            <form id="editMarksForm">
+                <input type="hidden" id="editStudentId">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">Select Semester</label>
+                    <select id="editSemesterSelect" class="form-control" required>
+                        <option value="sem1">Semester 1</option>
+                        <option value="sem2">Semester 2</option>
+                        <option value="sem3">Semester 3</option>
+                        <option value="sem4">Semester 4</option>
+                        <option value="sem5">Semester 5</option>
+                    </select>
+                </div>
+                <div id="dynamicSubjectsContainer">
+                    <!-- Inputs injected via JS based on syllabus -->
+                </div>
+                <button type="submit" class="btn-primary">Save Marks</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Student Details</h2>
+                <button class="btn-close" id="closeViewModal">&times;</button>
+            </div>
+            <div id="viewStudentContent" style="color: var(--text-primary); line-height: 1.6;">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Management Modal -->
+    <div class="modal-overlay" id="roleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Role</h2>
+                <button class="btn-close" id="closeRoleModal">&times;</button>
+            </div>
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);" id="roleStudentName"></p>
+            <form id="roleForm">
+                <input type="hidden" id="roleStudentId">
+                <div class="form-group">
+                    <label>Select Role</label>
+                    <select id="roleSelect" class="form-control" required>
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Update Role</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>

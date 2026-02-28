@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import CAQ</title>
+</head>
+
+<body>
+    <h1>Importing B.Sc. CAQ Data...</h1>
+    <div id="status">Please wait...</div>
+
+    <script type="module">
+        import { db, doc, setDoc } from './js/firebase-config.js';
+
+        const students = [
+            { id: "caq_001", rollNumber: "32341012", name: "KOLAVALLU MALLIKARJUNA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "CAQ-M9": 102, "CAQ-M10": 106, "CAQ-M11": 112, "Minor-III": 95, "Minor-IV": 95 } } },
+            { id: "caq_002", rollNumber: "32341013", name: "JONDI SUDHAKAR RAJU", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 28, "CAQ-M9": 122, "CAQ-M10": 120, "CAQ-M11": 131, "Minor-III": 123, "Minor-IV": 99 } } },
+            { id: "caq_003", rollNumber: "32341015", name: "NUKKALA VENU BABU", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 30, "CAQ-M9": 127, "CAQ-M10": 127, "CAQ-M11": 128, "Minor-III": 116, "Minor-IV": 112 } } },
+            { id: "caq_004", rollNumber: "32341016", name: "KOSATTI SRIHARI VENKAT TEJA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 26, "CAQ-M9": 102, "CAQ-M10": 110, "CAQ-M11": 133, "Minor-III": 96, "Minor-IV": 92 } } },
+            { id: "caq_005", rollNumber: "32341017", name: "LOPINTI KOUSHIK", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 35, "CAQ-M9": 147, "CAQ-M10": 138, "CAQ-M11": 147, "Minor-III": 145, "Minor-IV": 138 } } },
+            { id: "caq_006", rollNumber: "32341018", name: "SINGAM REDDY VENKATA SIVA REDDY", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 27, "CAQ-M9": 112, "CAQ-M10": 99, "CAQ-M11": 112, "Minor-III": 91, "Minor-IV": 96 } } },
+            { id: "caq_007", rollNumber: "32341019", name: "MODUGU NANDINI", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 30, "CAQ-M9": 107, "CAQ-M10": 118, "CAQ-M11": 129, "Minor-III": 90, "Minor-IV": 95 } } },
+            { id: "caq_008", rollNumber: "32341020", name: "MUDIDI VENKAT", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 30, "CAQ-M9": 112, "CAQ-M10": 125, "CAQ-M11": 128, "Minor-III": 107, "Minor-IV": 99 } } },
+            { id: "caq_009", rollNumber: "32341021", name: "MURALI VAMSI KUMAR", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 30, "CAQ-M9": 127, "CAQ-M10": 134, "CAQ-M11": 135, "Minor-III": 136, "Minor-IV": 105 } } },
+            { id: "caq_010", rollNumber: "32341022", name: "NALLAPU RATNASRI", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 30, "CAQ-M9": 132, "CAQ-M10": 143, "CAQ-M11": 133, "Minor-III": 129, "Minor-IV": 117 } } },
+            { id: "caq_011", rollNumber: "32341023", name: "NAMA SWATHI", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 35, "CAQ-M9": 127, "CAQ-M10": 129, "CAQ-M11": 123, "Minor-III": 114, "Minor-IV": 104 } } },
+
+            { id: "caq_012", rollNumber: "32341001", name: "ABBATHOTI RAKESH BABU", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 40, "CAQ-M9": 135, "CAQ-M10": 147, "CAQ-M11": 143, "Minor-III": 148, "Minor-IV": 129 } } },
+            { id: " পুষ্প_013", rollNumber: "32341002", name: "BHUPATI VALA PUSHP A", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 25, "CAQ-M9": 117, "CAQ-M10": 96, "CAQ-M11": 123, "Minor-III": 97, "Minor-IV": 102 } } },
+            { id: "caq_014", rollNumber: "32341003", name: "CHALLA JEEVAN KUMAR", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 23, "CAQ-M9": 101, "CAQ-M10": 93, "CAQ-M11": 110, "Minor-III": 96, "Minor-IV": 71 } } },
+            { id: "caq_015", rollNumber: "32341004", name: "CHELLA VENKATA SAI RAM", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 25, "CAQ-M9": 119, "CAQ-M10": 120, "CAQ-M11": 123, "Minor-III": 96, "Minor-IV": 78 } } },
+            { id: "caq_016", rollNumber: "32341005", name: "CHELLABOYINA MANOHAR", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 37, "CAQ-M9": 137, "CAQ-M10": 141, "CAQ-M11": 143, "Minor-III": 144, "Minor-IV": 120 } } },
+            { id: "caq_017", rollNumber: "32341006", name: "CHUNDURI MAHENDRA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 40, "CAQ-M9": 145, "CAQ-M10": 143, "CAQ-M11": 148, "Minor-III": 140, "Minor-IV": 126 } } },
+            { id: "caq_018", rollNumber: "32341007", name: "EDIGATI THARSHINI", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 39, "CAQ-M9": 131, "CAQ-M10": 138, "CAQ-M11": 135, "Minor-III": 121, "Minor-IV": 122 } } },
+            { id: "caq_019", rollNumber: "32341008", name: "GANDIKOTA LAKSHMI HEMANTH", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 28, "TG Skills": 40, "CAQ-M9": 137, "CAQ-M10": 139, "CAQ-M11": 143, "Minor-III": 123, "Minor-IV": 117 } } },
+            { id: "caq_020", rollNumber: "32341009", name: "GANDU CHINNI RAVITEJA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 20, "TG Skills": 25, "CAQ-M9": 110, "CAQ-M10": 101, "CAQ-M11": 123, "Minor-III": 69, "Minor-IV": 86 } } },
+            { id: "caq_021", rollNumber: "32341010", name: "HARI KALYAN PURNIMA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 35, "CAQ-M9": 125, "CAQ-M10": 140, "CAQ-M11": 133, "Minor-III": 104, "Minor-IV": 122 } } },
+            { id: "caq_022", rollNumber: "32341011", name: "KATTA SATYANARAYANA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 25, "CAQ-M9": 97, "CAQ-M10": 104, "CAQ-M11": 116, "Minor-III": 94, "Minor-IV": 88 } } },
+
+            { id: "caq_023", rollNumber: "32341024", name: "NANDURI AKHILA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 35, "CAQ-M9": 143, "CAQ-M10": 130, "CAQ-M11": 133, "Minor-III": 120, "Minor-IV": 116 } } },
+            { id: "caq_024", rollNumber: "32341027", name: "PARITALA NAGA RAJU", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 30, "CAQ-M9": 135, "CAQ-M10": 143, "CAQ-M11": 143, "Minor-III": 114, "Minor-IV": 122 } } },
+            { id: "caq_025", rollNumber: "32341028", name: "PATHALA SAILAJA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 31, "TG Skills": 40, "CAQ-M9": 137, "CAQ-M10": 139, "CAQ-M11": 142, "Minor-III": 123, "Minor-IV": 126 } } },
+            { id: "caq_026", rollNumber: "32341031", name: "SANABOINA DURGA GANESH", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 20, "CAQ-M9": 98, "CAQ-M10": 86, "CAQ-M11": 111, "Minor-III": 92, "Minor-IV": 75 } } },
+            { id: "caq_027", rollNumber: "32341032", name: "SHAIK SANA TARANUM", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 37, "CAQ-M9": 120, "CAQ-M10": 132, "CAQ-M11": 135, "Minor-III": 96, "Minor-IV": 111 } } },
+            { id: "caq_028", rollNumber: "32341033", name: "TARAPATLA SANDHYA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 35, "CAQ-M9": 127, "CAQ-M10": 136, "CAQ-M11": 134, "Minor-III": 100, "Minor-IV": 115 } } },
+            { id: "caq_029", rollNumber: "32341034", name: "THOTE RECHEL", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 38, "TG Skills": 40, "CAQ-M9": 144, "CAQ-M10": 145, "CAQ-M11": 135, "Minor-III": 122, "Minor-IV": 117 } } },
+            { id: "caq_030", rollNumber: "32341035", name: "VALLE VENU", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 25, "TG Skills": 26, "CAQ-M9": 114, "CAQ-M10": 123, "CAQ-M11": 128, "Minor-III": 110, "Minor-IV": 115 } } },
+            { id: "caq_031", rollNumber: "32341036", name: "VASUPALLI MAHESH", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 30, "CAQ-M9": 107, "CAQ-M10": 107, "CAQ-M11": 115, "Minor-III": 83, "Minor-IV": 101 } } },
+            { id: "caq_032", rollNumber: "32341037", name: "YARLAGADDA MANIKANTA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 30, "CAQ-M9": 103, "CAQ-M10": 132, "CAQ-M11": 129, "Minor-III": 113, "Minor-IV": 104 } } },
+
+            { id: "caq_033", rollNumber: "32341039", name: "SHAIK ABDUL AZEEZ", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 35, "TG Skills": 35, "CAQ-M9": 120, "CAQ-M10": 119, "CAQ-M11": 133, "Minor-III": 116, "Minor-IV": 85 } } },
+            { id: "caq_034", rollNumber: "32341040", name: "DANDASIRI SAMUELSUNDAR", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 0, "TG Skills": 0, "CAQ-M9": 0, "CAQ-M10": 0, "CAQ-M11": 0, "Minor-III": 0, "Minor-IV": 0 } } },
+            { id: "caq_035", rollNumber: "32341041", name: "BOMMIDALA VENKATA GOUTHAMI", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 26, "TG Skills": 30, "CAQ-M9": 114, "CAQ-M10": 129, "CAQ-M11": 121, "Minor-III": 113, "Minor-IV": 97 } } },
+            { id: "caq_036", rollNumber: "32341042", name: "KOLA SOM VENKATESH", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 26, "CAQ-M9": 106, "CAQ-M10": 119, "CAQ-M11": 125, "Minor-III": 113, "Minor-IV": 100 } } },
+            { id: "caq_037", rollNumber: "32341044", name: "SANKULA SIVA KUMARI", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 33, "TG Skills": 30, "CAQ-M9": 144, "CAQ-M10": 142, "CAQ-M11": 133, "Minor-III": 102, "Minor-IV": 105 } } },
+            { id: "caq_038", rollNumber: "32341045", name: "YENAMANDRA L NAGA P P A S A RAO", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 30, "TG Skills": 0, "CAQ-M9": 86, "CAQ-M10": 108, "CAQ-M11": 126, "Minor-III": 70, "Minor-IV": 63 } } },
+            { id: "caq_039", rollNumber: "32341046", name: "SHAIK RAHEEM", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 23, "CAQ-M9": 61, "CAQ-M10": 72, "CAQ-M11": 97, "Minor-III": 107, "Minor-IV": 85 } } },
+            { id: "caq_040", rollNumber: "32341049", name: "DONGA SANKAR NARAYANA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 22, "TG Skills": 0, "CAQ-M9": 52, "CAQ-M10": 115, "CAQ-M11": 133, "Minor-III": 85, "Minor-IV": 103 } } },
+            { id: "caq_041", rollNumber: "32341051", name: "KURAPATI MOUNIKA", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 24, "TG Skills": 27, "CAQ-M9": 124, "CAQ-M10": 119, "CAQ-M11": 125, "Minor-III": 90, "Minor-IV": 97 } } },
+            { id: "caq_042", rollNumber: "32341052", name: "KADIYAM RAJKUMAR", department: "B.Sc. - CAQ", role: "student", semesters: { sem4: { "IG MDC": 23, "TG Skills": 25, "CAQ-M9": 118, "CAQ-M10": 127, "CAQ-M11": 119, "Minor-III": 92, "Minor-IV": 98 } } }
+        ];
+
+        async function importData() {
+            try {
+                for (const student of students) {
+                    const studentRef = doc(db, "students", student.id);
+                    student.email = `${student.rollNumber}@student.com`;
+                    student.createdAt = new Date().toISOString();
+                    student.isActive = true;
+                    await setDoc(studentRef, student);
+                }
+                document.getElementById('status').innerText = `Successfully imported ${students.length} CAQ students!`;
+                console.log("Import success");
+            } catch (error) {
+                console.error("Import failed: ", error);
+                document.getElementById('status').innerText = "Error: " + error.message;
+            }
+        }
+
+        setTimeout(importData, 1000);
+    </script>
+</body>
+
+</html>
